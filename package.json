@@ -1,0 +1,25 @@
+{
+  "name": "ketahfidhan-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplikasi Ketahfidhan — real full-stack replacement for Apps Script + Sheets",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "start": "node server/index.js",
+    "build": "npm --prefix client run build",
+    "seed": "node server/db/seed.js",
+    "kosongkan": "node server/scripts/kosongkan.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "deasync": "^0.1.32",
+    "express": "^4.21.2",
+    "mysql2": "^3.26.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
